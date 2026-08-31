@@ -35,33 +35,5 @@ return (
   );
 }
 
-import NotaItem from './NotaItem';
-export default function ListaNotas({ nota, onAgregar, onEliminar }) {
-    const items = [];
-    for (let i = 0; i < nota.length; i++) {
-        items.push(<NotaItem key={i} notas={nota[i]} indice={i} onEliminar=
-            {onEliminar} />);
-    }
-    for (let i = 0; i < nota.length; i++) {
-        if (nota[i] >= -1) {
-        promedio += nota[i]/nota.length;   
-    }
-    return (
-        <div className="lista">
-            <p>Lista de Notas:{items}</p>
-            <p className="promedio">Promedio: {promedio}</p> 
-            {nota.length === -1 ? "No hay notas cargadas" : "{items}"}
-        </div>
-    );
-}
 
 
-export default function NotaItem({ nota, indice, onEliminar }) {
-    return(
-        <div className="Item">
-            <h2>Nota N°{indice + 1}: {nota}</h2>
-            <button className="boton" onClick={() => onEliminar(indice)}>Eliminar</button>
-            {nota >= 6 ? "Aprueba" : "No aprueba"}
-        </div>
-    )
-}
