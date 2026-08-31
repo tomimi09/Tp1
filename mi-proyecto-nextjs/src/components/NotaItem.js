@@ -1,3 +1,4 @@
+import NotaItem from "./page.module.css";
 export default function NotaItem({ nota, indice, onEliminar }) {
     return(
         <div className="Item">

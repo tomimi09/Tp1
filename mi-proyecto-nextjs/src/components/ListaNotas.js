@@ -1,4 +1,5 @@
 import NotaItem from './NotaItem.js';
+import ListaNotas from "./page.module.css";
 export default function ListaNotas({ nota, onAgregar, onEliminar }) {
     const items = [];
     for (let i = 0; i < nota.length; i++) {
@@ -13,7 +14,7 @@ export default function ListaNotas({ nota, onAgregar, onEliminar }) {
         <div className="lista">
             <p>Lista de Notas:{items}</p>
             <p className="promedio">Promedio: {promedio}</p> 
-            {nota.length === -1 ? "No hay notas cargadas" : "{items}"}
+            {nota.length === -1 ? "No hay notas cargadas" : "{items}"}//esto verlo bien
         </div>
     );
-}
+}}

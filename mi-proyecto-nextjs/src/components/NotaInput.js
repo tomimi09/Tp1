@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import NotaInput from "./page.module.css";
 export default function NotaInput({Onchange, OnAgregar}) {
     const [nota, setNota] = useState("");
 
