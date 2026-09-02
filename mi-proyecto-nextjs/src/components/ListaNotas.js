@@ -1,25 +1,26 @@
 import NotaItem from './NotaItem.js';
 import NotaInput from "./NotaInput.js";
 import styles from "./ListaNotas.module.css";
-export default function ListaNotas({ nota, onAgregar, onEliminar }) {
+export default function ListaNotas({ notas, onAgregar, onEliminar }) {
     const items = [];
-    for (let i = 0; i < nota.length; i++) {
+    for (let i = 0; i < notas.length; i++) {
         items.push( < NotaItem key = { i }
-            notas = { nota[i] }
+            notas = { notas[i] }
             indice = { i }
             onEliminar = { onEliminar }
             />);
         }
-        for (let i = 0; i < nota.length; i++) {
-            if (nota[i] >= -1) {
-                promedio += nota[i] / nota.length;
+        for (let i = 0; i < notas.length; i++) {
+            if (notas[i] >= -1) {
+                promedio += notas[i] / notas.length;
             }
-            return ( <
-                div className = { styles.lista } >
-                <
-                p > Lista de Notas: { items } < /p> <p className={styles.promedio} > Promedio: {promedio} < /p > { nota.length === -1 ? "No hay notas cargadas" : "{items}" }
-
-                /div>
+            return ( 
+                    <div className = { styles.lista } >
+                        <NotaInput onAgregar={onAgregar} />
+                        <p> Lista de Notas: { items } </p> 
+                        <p className={styles.promedio} > Promedio: {promedio} </p> 
+                        {notas.length === 0 ? "No hay notas cargadas" : "{items}"}
+                    </div>
             );
         }
     }
